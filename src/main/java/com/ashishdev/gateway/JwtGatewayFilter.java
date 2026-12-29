@@ -33,6 +33,9 @@ public class JwtGatewayFilter extends OncePerRequestFilter {
 
     @Override
     protected boolean shouldNotFilter(HttpServletRequest request) {
+        if ("OPTIONS".equalsIgnoreCase(request.getMethod())) {
+            return true;
+        }
         String path = request.getRequestURI();
         return "POST".equalsIgnoreCase(request.getMethod())
                 && (path.equals("/user-service/api/v1/user/register") || path.equals("/user-service/api/v1/user/login"));
